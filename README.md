@@ -40,6 +40,7 @@ flowchart TD
     S -.-> LLM{{Gemini}}
     EL -.-> LLM
     C -.-> LLM
+    R -.-> LLM
     SEND -.-> GM[(Gmail API, gmail.send)]
 ```
 
