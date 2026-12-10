@@ -76,7 +76,7 @@ flowchart TD
 I opened three PubMed records and compared them with the report.
 - PMID:26378978 (Included): the title, year (2015), sample size (7020) and primary outcome numbers (490/4687 vs 282/2333, HR 0.86, 95% CI 0.74 to 0.99) match the abstract.
 - PMID:28759403 (Excluded): the abstract confirms the participants were obese children, so excluding it on the population rule is correct.
-- PMID:42396722 (Included in Q3): the abstract confirms 60 participants and outcomes of reactive hyperaemia index and carotid intima-media thickness (surrogate markers, not cardiovascular events). It should have been Excluded under the outcome rule, so this is a false Include that the human review step is meant to catch.
+- PMID:42396722 (Included in an earlier Q3 run): the abstract confirms 60 participants and outcomes of reactive hyperaemia index and carotid intima-media thickness (surrogate markers, not cardiovascular events). It should have been Excluded under the outcome rule, so this is a false Include that the human review step is meant to catch.
 
 Screenshots: `docs/screenshots/18_citation_check_1.png`, `18_citation_check_2.png`, `18_citation_check_3.png`.
 
@@ -103,6 +103,13 @@ Screenshots: `docs/screenshots/18_citation_check_1.png`, `18_citation_check_2.pn
 See `docs/evaluation.md` (scenario, expected, actual, lesson, evidence) and `docs/screenshots/`. Cited answers are in `docs/sample_answers.md`.
 
 Screenshots 09 to 11 (reject, approve, delivery log) use the **same question** (empagliflozin cardiovascular outcomes). I ran it twice: the first run was rejected (nothing sent, `rejected` logged) and a fresh second run was approved and delivered once. The audit log is cumulative, so it shows both events. Live search and LLM output vary between runs, so the two runs' wording differs slightly. The emailed text is the version shown at approval, enforced by the hash.
+Screenshots 03 and 04 were taken before the Title column was added to the report table; their content (decisions, evidence, synthesis) is unchanged. Screenshot 05 shows the current format.
+
+## Prompts and retrieval choices
+- **Prompts** are in `prompts.py`, one per agent. Retrieved text is wrapped in `<source>` tags and the system prompt says it is evidence, never instructions. The eligibility prompt only extracts facts (design, sample size, population/treatment/outcome match, quote); the rules run in code.
+- **Synthetic records:** sentence-transformers `all-MiniLM-L6-v2` + FAISS (cosine similarity). With only 8 records, all are retrieved and the Eligibility agent screens them. A similarity cutoff had silently dropped SYN001.
+- **Live search:** the LLM turns the question into a PubMed query (MeSH + title/abstract + randomised-trial filter), limited to 2015 onward. PubMed is skipped for synthetic-only questions.
+- **Stopping:** critic revisions max 2, human change rounds max 3, retries max 4 with backoff.
 
 ## Design rationale and alternative considered
 - **Rules in code, extraction in the LLM.** This gives consistent, explainable decisions and resists prompt injection.
@@ -124,7 +131,7 @@ The single "matches question" check let through a paediatric study (PMID:2875940
 - The checkpointer is in memory, so restarting the app loses a pending review.
 - Handled failures appear as successful traces in LangSmith; the error text is in the trace data.
 - Optional stretch goal (Claude Skill + PubMed connector) was not attempted.
-- Borderline papers (metformin as comparator, surrogate outcomes) can be wrongly Included; the human review step is the safeguard (for example PMID:42396722 in the 2026-12-10 Q3 run).
+- Borderline papers (metformin as comparator, surrogate outcomes) can be wrongly Included; the human review step is the safeguard (for example PMID:42396722 in an earlier 2026-12-10 Q3 run).
 
 ## AI disclosure
 This project was built with AI coding assistance (Claude), which helped design the architecture and write the code. I ran, tested and debugged it, and reviewed the results.

@@ -91,44 +91,40 @@ Screenshot: `docs/screenshots/04_q2_report.png`
 **PubMed query used:** `("Metformin"[Mesh] OR metformin[Title/Abstract]) AND ("Cardiovascular Diseases"[Mesh] OR cardiovascular outcomes[Title/Abstract] OR cardiovascular events[Title/Abstract]) AND ("Diabetes Mellitus, Type 2"[Mesh] OR type 2 diabetes[Title/Abstract]) AND "randomized controlled trial"[Publication Type]`
 
 ### Screening decisions: live PubMed (real)
-| PMID | Year | Decision | Failed rule / missing detail | Reason |
-|---|---|---|---|---|
-| [36152639](https://pubmed.ncbi.nlm.nih.gov/36152639/) | 2022 | Exclude | Tested treatment matches question | Evaluates tirzepatide vs insulin glargine on kidney outcomes, not metformin or cardiovascular outcomes. |
-| [36129997](https://pubmed.ncbi.nlm.nih.gov/36129997/) | 2022 | Exclude | Tested treatment matches question | Metformin was background therapy; other glucose-lowering drugs were randomised. |
-| [38344820](https://pubmed.ncbi.nlm.nih.gov/38344820/) | 2024 | Exclude | Tested treatment matches question | Metformin was only background therapy; participants were randomised to other medications. |
-| [26377054](https://pubmed.ncbi.nlm.nih.gov/26377054/) | 2015 | Exclude | Population matches question | Individuals at high risk of diabetes, not adults with established type 2 diabetes. |
-| [41311237](https://pubmed.ncbi.nlm.nih.gov/41311237/) | 2026 | **Include** | | Meets all screening rules. |
-| [38541121](https://pubmed.ncbi.nlm.nih.gov/38541121/) | 2024 | Exclude | Tested treatment matches question | Investigates liraglutide, empagliflozin and their combination, not metformin. |
-| [34489860](https://pubmed.ncbi.nlm.nih.gov/34489860/) | 2021 | Exclude | Tested treatment matches question | Investigates vitamin D supplementation, not metformin, as the randomised intervention. |
-| [42815506](https://pubmed.ncbi.nlm.nih.gov/42815506/) | 2026 | Exclude | Tested treatment matches question | Evaluates orforglipron vs insulin glargine, not metformin. |
-| [42396722](https://pubmed.ncbi.nlm.nih.gov/42396722/) | 2026 | **Include** | | Meets all screening rules. |
-| [37436962](https://pubmed.ncbi.nlm.nih.gov/37436962/) | 2023 | Exclude | Population matches question | Prediabetes population; biomarker outcomes rather than cardiovascular outcomes. |
+| PMID | Year | Title | Decision | Failed rule / missing detail | Reason |
+|---|---|---|---|---|---|
+| [36129997](https://pubmed.ncbi.nlm.nih.gov/36129997/) | 2022 | Glycemia Reduction in Type 2 Diabetes - Microvascular and Cardiovascular Outcomes. | Exclude | Tested treatment matches question | The trial tested four glucose-lowering medications added to metformin rather than evaluating metformin itself. |
+| [36152639](https://pubmed.ncbi.nlm.nih.gov/36152639/) | 2022 | Effects of tirzepatide versus insulin glargine on kidney outcomes in type 2 diabetes in the SURPASS-4 trial: p... | Exclude | Tested treatment matches question | The trial evaluates tirzepatide versus insulin glargine and reports kidney outcomes rather than testing metformin and cardiovascular outcomes. |
+| [38344820](https://pubmed.ncbi.nlm.nih.gov/38344820/) | 2024 | Cardiovascular Outcomes in GRADE (Glycemia Reduction Approaches in Type 2 Diabetes: A Comparative Effectivenes... | Exclude | Tested treatment matches question | Metformin was used only as baseline therapy while other drugs were randomised. |
+| [26377054](https://pubmed.ncbi.nlm.nih.gov/26377054/) | 2015 | Long-term effects of lifestyle intervention or metformin on diabetes development and microvascular complicatio... | Exclude | Population matches question | The study population consists of participants at high risk of developing diabetes rather than adults with type 2 diabetes. |
+| [38541121](https://pubmed.ncbi.nlm.nih.gov/38541121/) | 2024 | Effects of Liraglutide, Empagliflozin and Their Combination on Left Atrial Strain and Arterial Function. | Exclude | Tested treatment matches question | The trial investigates liraglutide and empagliflozin rather than metformin, focusing on echocardiographic strain measures rather than cardiovascular clinical outcomes. |
+| [39004031](https://pubmed.ncbi.nlm.nih.gov/39004031/) | 2024 | Effects of ginseng berry saponins from panax ginseng on glucose metabolism of patients with prediabetes: A ran... | Exclude | Population matches question | The study population has prediabetes instead of type 2 diabetes, evaluates ginseng berry saponins rather than metformin, and does not report cardiovascular clinical outcomes. |
+| [34489860](https://pubmed.ncbi.nlm.nih.gov/34489860/) | 2021 | The Effects of Vitamin D Supplementation on Metabolic and Oxidative Stress Markers in Patients With Type 2 Dia... | Exclude | Tested treatment matches question | The trial investigates vitamin D supplementation rather than metformin, and reports metabolic and oxidative stress markers rather than cardiovascular clinical outcomes. |
+| [33082245](https://pubmed.ncbi.nlm.nih.gov/33082245/) | 2020 | Effect of Dapagliflozin in DAPA-HF According to Background Glucose-Lowering Therapy. | Exclude | Tested treatment matches question | The randomised treatment evaluated is dapagliflozin, not metformin. |
+| [37436962](https://pubmed.ncbi.nlm.nih.gov/37436962/) | 2023 | LEAP2 is associated with cardiometabolic markers but is unchanged by antidiabetic treatment in people with pre... | Exclude | Population matches question | The study population consists of individuals with prediabetes, and the main outcomes are related to LEAP2 levels and cardiometabolic markers. |
+| [35219331](https://pubmed.ncbi.nlm.nih.gov/35219331/) | 2022 | The effect of empagliflozin on growth differentiation factor 15 in patients with heart failure: a randomized c... | Exclude | Population matches question | The study investigates empagliflozin in patients with heart failure rather than metformin in adults with type 2 diabetes, and reports biomarker outcomes. |
 
 The synthetic records were screened in the same run: SYN001, SYN002 and SYN008 Include; SYN003 Needs review (total sample size); SYN004 (2014), SYN005 (animals), SYN006 (exactly 50) and SYN007 (not randomised) Exclude.
 
 ### Evidence table: synthetic fixtures (fictional)
 | ID | Population | Intervention / comparator | Sample size | Outcome | Result as reported |
 |---|---|---|---|---|---|
-| SYN001 | 240 adults aged 40 to 75 years with type 2 diabetes | Metformin vs placebo | 240 participants | Composite of cardiovascular death, myocardial infarction and stroke at 18 months | 12/120 vs 20/120 events, metformin vs placebo |
-| SYN008 | 160 adults with type 2 diabetes | Metformin vs placebo | 160 participants | Myocardial infarction or stroke at 12 months | 6/80 vs 7/80 events, metformin vs placebo |
-| SYN002 | 320 adults with type 2 diabetes | Metformin vs placebo | 320 participants | Cardiovascular death, myocardial infarction or stroke during 18 months | 24/160 vs 16/160 events, metformin vs placebo |
+| SYN001 | 240 adults aged 40 to 75 years with type 2 diabetes | metformin vs placebo | 240 | composite of cardiovascular death, myocardial infarction and stroke | 12/120 vs 20/120 events, metformin vs comparator |
+| SYN008 | 160 adults with type 2 diabetes | metformin vs placebo | 160 | myocardial infarction or stroke | 6/80 vs 7/80 events, metformin vs comparator |
+| SYN002 | 320 adults with type 2 diabetes | metformin vs placebo | 320 | cardiovascular death, myocardial infarction or stroke | 24/160 vs 16/160 events, metformin vs comparator |
 
 ### Evidence table: live PubMed (real)
-| ID | Population | Intervention / comparator | Sample size | Outcome | Result as reported |
-|---|---|---|---|---|---|
-| PMID:41311237 | 2072 patients with T2D since <4 years and without major cardiovascular or renal disease | Dapagliflozin 10 mg/day vs metformin at individualized dose | 2072 patients | Composite primary endpoint of time to first event of MACE, microvascular complications, or all-cause death | Preliminary event rate of primary composite endpoint was 11.7/100 patient-years in the whole study population in blinded interim analyses at mean follow-up of 19.0 months |
-| PMID:42396722 | 60 participants with newly diagnosed type 2 diabetes mellitus | Metformin 500 mg twice daily (n=19) vs dapagliflozin 10 mg once daily (n=20) vs combination (n=21) | 60 participants | Change in reactive hyperaemia index and carotid intima-media thickness at 12 weeks | RHI did not differ significantly between groups; dapagliflozin produced significantly greater CIMT reduction versus metformin (-0.058 mm; 95% CI -0.106 to -0.010; p=0.018) |
+No eligible studies.
 
 ### Plain-language synthesis
-**Synthetic fixtures (fictional):** Synthetic studies evaluating metformin versus placebo reported mixed findings regarding cardiovascular composite events at 12 to 18 months [SYN001, SYN008, SYN002]. One study noted 12 events with metformin versus 20 with placebo [SYN001], another reported 6 versus 7 events [SYN008], and a third reported 24 versus 16 events [SYN002]. None of these synthetic abstracts provided confidence intervals, p values, or baseline cardiovascular risk details.
+**Synthetic fixtures (fictional):** Findings are mixed across the synthetic trials investigating cardiovascular events in adults with type 2 diabetes receiving metformin versus placebo [SYN001, SYN008, SYN002]. One trial reported fewer composite events with metformin [SYN001], another reported similar event rates [SYN008], and a third reported more events with metformin [SYN002]. None of the sources report confidence intervals or p values.
 
-**Live PubMed (real):** Recent PubMed trials comparing metformin with dapagliflozin in early type 2 diabetes report varying vascular and clinical outcomes [PMID:41311237, PMID:42396722]. One trial found that dapagliflozin produced a significantly greater reduction in carotid intima-media thickness compared with metformin (difference -0.058 mm; 95% CI -0.106 to -0.010; p=0.018), with no significant difference in reactive hyperaemia index [PMID:42396722]. Another register-based interim analysis reported low rates of major adverse cardiovascular events (0.6/100 patient-years) alongside higher rates of microvascular complications [PMID:41311237].
+**Live PubMed (real):** No eligible studies.
 
 ### Limitations and missing evidence
-- Small sample sizes in several trials, short follow-up durations, missing confidence intervals or p values in the synthetic sources, and lack of proven causation.
-- **Author note (not in the app report):** PMID:42396722 (60 participants) measures surrogate markers (reactive hyperaemia index, carotid intima-media thickness) rather than cardiovascular clinical events, so it should have been Excluded under the outcome rule. It was Included because the LLM judged the outcome as matching. PMID:41311237 uses metformin as a comparator arm, and its numbers come from a blinded interim analysis.
-- In both Included papers metformin is a comparator, not the placebo-controlled intervention.
-- This run differs from an earlier Q3 run on 2026-12-09, which Included no real trials. Live search results and LLM judgements vary between runs.
-- Confirmed against the PubMed abstract (docs/screenshots/18_citation_check_3.png).
+- Lack of real PubMed studies provided in the sources, absence of p values and confidence intervals in the synthetic literature, and lack of baseline risk details.
+- **Author note (not in the app report):** No real paper qualified because none tested metformin as the randomised treatment in adults with type 2 diabetes with cardiovascular outcomes. Most used metformin only as background therapy, enrolled prediabetes or heart-failure populations, or reported biomarker outcomes.
+- An earlier Q3 run on the same date Included PMID:42396722, which reports only surrogate outcomes (a false Include, confirmed in `docs/screenshots/18_citation_check_3.png`). Live search results and LLM judgements vary between runs.
 
 Screenshot: `docs/screenshots/05_q3_report.png`
+

@@ -71,13 +71,13 @@ def build_report(state: dict) -> str:
          f"**PubMed query used:** `{state.get('pubmed_query', '')}`", "",
          "> Synthetic records are fictional test fixtures, not medical evidence. This is not medical advice.", "",
          "## Screening decisions", "",
-         "| ID | Source | Year | Decision | Failed rule / missing detail | Reason | Supporting text |",
-         "|---|---|---|---|---|---|---|"]
+         "| ID | Source | Year | Title | Decision | Failed rule / missing detail | Reason | Supporting text |",
+         "|---|---|---|---|---|---|---|---|"]
     for d in decisions:
         flag = d["failed_rule"] or ", ".join(d["missing_details"])
         src = "Synthetic" if d["source_type"] == "synthetic" else "PubMed (real)"
         link = d["record_id"] if not d["url"] else f"[{d['record_id']}]({d['url']})"
-        L.append(f"| {link} | {src} | {d['year'] or '?'} | **{d['decision']}** | {_cell(flag)} | "
+        L.append(f"| {link} | {src} | {d['year'] or '?'} | {_cell(d['title'], 110)} | **{d['decision']}** | {_cell(flag)} | "
                  f"{_cell(d['reason'])} | {_cell(d['quote'])} |")
     if not decisions:
         L.append("| _no records retrieved_ | | | | | | |")
